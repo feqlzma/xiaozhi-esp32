@@ -1,0 +1,34 @@
+name: Build Sophia
+
+on:
+  push:
+    branches: [sophia]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v6.1
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Build the firmware
+        shell: bash
+        run: |
+          source "$IDF_PATH/export.sh"
+          python scripts/build.py waveshare/esp32-s3-touch-amoled-1.75 \
+            --name esp32-s3-touch-amoled-1.75 \
+            --language en-US \
+            --wake-word wn9_sophia_tts
+          cp build/merged-binary.bin sophia-firmware.bin
+
+      - name: Save the firmware
+        uses: actions/upload-artifact@v7
+        with:
+          name: sophia-firmware
+          path: sophia-firmware.bin
+          if-no-files-found: error
