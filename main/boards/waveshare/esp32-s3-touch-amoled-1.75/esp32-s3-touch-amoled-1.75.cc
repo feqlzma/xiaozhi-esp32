@@ -161,7 +161,7 @@ private:
             GetBacklight()->RestoreBrightness(); });
         power_save_timer_->OnShutdownRequest([this](){ 
             pmic_->PowerOff(); });
-        power_save_timer_->SetEnabled(true);
+        power_save_timer_->SetEnabled(false);
     }
 
     void InitializeCodecI2c() {
