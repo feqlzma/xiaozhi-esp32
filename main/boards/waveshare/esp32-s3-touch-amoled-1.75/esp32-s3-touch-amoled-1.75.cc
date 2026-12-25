@@ -9,6 +9,7 @@
 #include "mcp_server.h"
 #include "config.h"
 #include "power_save_timer.h"
+#include "sophia_timer.h"
 #include "axp2101.h"
 #include "i2c_device.h"
 
@@ -301,6 +302,7 @@ private:
     // 初始化工具
     void InitializeTools() {
         auto &mcp_server = McpServer::GetInstance();
+        SophiaTimer::GetInstance().RegisterTools();
         mcp_server.AddTool("self.system.reconfigure_wifi",
             "End this conversation and enter WiFi configuration mode.\n"
             "**CAUTION** You must ask the user to confirm this action.",
